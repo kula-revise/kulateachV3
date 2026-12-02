@@ -867,7 +867,6 @@
     <div class="scroll">
       <div id="classList"></div>
       <button class="btn ghost" id="addClassBtn" style="margin-top:12px">+ Add a class</button>
-      <div class="legend"><span><i></i>Complete</span><span><i class="a"></i>To catch up</span><span><u></u>Where the plan is today</span></div>
     </div>
   </section>
 
@@ -1235,7 +1234,7 @@
   function cheer(kind, id) { const a = CHEER[kind], c = id && S.classes[id]; return a[cheerN++ % a.length].replace('{c}', id || '').replace('{n}', c ? c.size : ''); }
   function milesNow() {
     const ids = Object.keys(S.classes), done = ids.reduce((a, id) => a + taughtCount(S.classes[id]), 0);
-    return [[ids.length > 0, 'First class added'], [done >= 10, 'Ten lessons taught'], [done >= 25, '25 lessons taught'], [S.worked.length > 0, 'Tried something new'], [S.worked.some(w => w.n !== 'once'), 'An idea worth using again'], [S.checkinWeeks >= 2, 'Two weeks kept up to date'], [S.checkinWeeks >= 3, 'Three weeks kept up to date'], [ids.some(id => S.classes[id].shortened), 'Caught up a lesson'], [!!S.timetable, 'Timetable added'], [!!(S.eod && S.eod.learners >= 100), '100 learners taught in one day']].filter(m => m[0]).map(m => m[1]);
+    return [[ids.length > 0, 'First class added'], [done >= 10, 'Ten lessons taught'], [done >= 25, '25 lessons taught'], [S.worked.length > 0, 'Tried something new'], [S.worked.some(w => w.n !== 'once'), 'An idea worth using again'], [ids.some(id => S.classes[id].shortened), 'Caught up a lesson'], [!!S.timetable, 'Timetable added'], [!!(S.eod && S.eod.learners >= 100), '100 learners taught in one day']].filter(m => m[0]).map(m => m[1]);
   }
   function milesNew() { const now = milesNow(); if (!S.milesSeen) S.milesSeen = now; return now.filter(m => !S.milesSeen.includes(m)); }
   function mileCard() {
@@ -1336,7 +1335,7 @@
     $('#classList').innerHTML = ids.map(id => {
       const c = S.classes[id]; const status = statusOf(c);
       const hasPlan = c.material[matKey(c)];
-      return `<div class="classtile"><button class="cn cbtn" data-class="${id}" aria-label="Open ${esc(id)}">${esc(id)}</button><div class="cm"><button class="cbtn cmain" data-class="${id}"><div class="toprow"><span>${c.size} learners</span><em class="stat ${status[0] === 'warn' ? 'warn' : ''}" style="font-style:normal">${esc(status[1])}</em></div>${barHtml(c)}<span>${taughtCount(c)} of ${totalOf(c)} lessons complete</span><b>Next: ${esc(topicOf(c))}</b></button><div class="clinks"><button class="tp" data-class="${id}">Open term plan ›</button><button class="tp" data-cplan="${id}">${hasPlan ? 'Open' : 'Create'} lesson plan ›</button></div></div></div>`;
+      return `<div class="card lcard"><button class="lrow big" data-class="${esc(id)}"><span class="cls">${esc(id)}</span><span><b>Next: ${esc(topicOf(c))}</b><small${status[0] === 'warn' ? ' style="color:var(--accent);font-weight:600"' : ''}>${esc(status[1])} · ${taughtCount(c)} of ${totalOf(c)} lessons taught</small></span><b>›</b></button></div>`;
     }).join('');
   }
 
@@ -1844,7 +1843,7 @@
     });
     S.todos.forEach(t => { if (t.go === 'checkin') t.done = true; });
     { const dy = S.day || { n: 0, learners: 0, changes: [] }; changes.unshift(...dy.changes); S.eod = { n: order.length + dy.n, learners: order.reduce((a, id) => a + S.classes[id].size, 0) + dy.learners, changed: changes.length }; S.day = null; }
-    S.checked = true; S.skipped = !!skipped; S.checkinWeeks = 3; save(); renderToday();
+    S.eod.weeks = S.checkinWeeks < 3 ? 3 : 0; S.checked = true; S.skipped = !!skipped; S.checkinWeeks = 3; save(); renderToday();
     S.eod.lines = [['Term plans', changes.length ? changes.join('. ') + '.' + (toFit ? '' : ' Your term still fits.') : 'Every class moved on. Your term still fits.'], ['Next lessons', 'Adapted for each class, starting where you stopped'], ['Class files', 'Today’s lesson plans are filed with each class']];
     if (order.some(id => ci.picks[id] === 'unsettled') && !skipped) S.eod.lines[2] = ['Next lesson', S.manageFor + '’s plan opens with a settling activity'];
     S.eod.noteCls = Object.keys(ci.picks)[0] || null; S.eod.skipped = !!skipped;
@@ -2023,7 +2022,7 @@
       <div class="foot">${foot}</div>`;
   }
   function planNew(c, p, bt) {
-    let n = 0; const k = key(c), has = c.material[matKey(c)], nchk = has && p.checks ? p.checks.length : 0;
+    let n = 0; const k = key(c), has = c.material[matKey(c)], nchk = 0;
     const rows = bt.plan.phases.map((ph, i) => ph.steps.map((st, j) => `<div class="srow"><i>${++n}</i><span>${esc(st)}</span><em>${ph.k}${j ? '' : '<br>' + bt.times[i] + ' min'}</em></div>`).join('')).join('');
     return `<p class="klab" style="margin-top:6px">Key question</p><h2 class="kq">${esc(p.question)}</h2><div class="card lcard">${rows}</div>
       <div class="card lcard" style="margin-top:12px">${KNOWS[k] ? '<button class="lrow" id="knowRow"><span>Review the content, 2 minutes</span><b>›</b></button>' : ''}${nchk ? `<button class="lrow" id="chkRow"><span>${nchk} textbook correction${nchk === 1 ? '' : 's'}</span><b>›</b></button>` : ''}<button class="lrow" id="addPages"><span>${has ? 'Built from ' + esc(p.material.replace('Your', 'your')) : 'Upload my textbook pages or slides'}</span><b>${has ? 'Change' : 'Add'} ›</b></button><button class="lrow" id="lfChange"><span>Built for ${esc(focusLabel(bt.fk).toLowerCase())}</span><b>Change ›</b></button></div>`;
@@ -2056,7 +2055,7 @@
   function renderDone() {
     const e = S.eod || { n: 0 }, ids = Object.keys(S.classes).sort(byPeriod), first = ids[0], fc = S.classes[first], fp = PLANS[key(fc)];
     $('#s-done').innerHTML = `<div class="top" style="padding-bottom:4px"><p class="kicker">Thursday · ${e.n === 1 ? '1 lesson' : 'all ' + e.n + ' lessons'} recorded</p></div>
-      <div class="scroll">${mileCard()}<div style="padding:16px 4px 16px"><h1 class="bh1">That is today done.</h1><p class="bsub">${e.skipped ? 'Today is marked complete. You can change it tomorrow.' : (e.learners ? 'You taught ' + e.learners + ' learners today. ' : '') + 'The next lessons are ready.'}</p></div>
+      <div class="scroll">${mileCard()}<div style="padding:16px 4px 16px"><h1 class="bh1">That is today done.</h1><p class="bsub">${e.skipped ? 'Today is marked complete. You can change it tomorrow.' : (e.learners ? 'You taught ' + e.learners + ' learners today. ' : '') + (e.weeks ? 'That is ' + e.weeks + ' weeks kept up to date. ' : '') + 'The next lessons are ready.'}</p></div>
       <div class="card lcard">${ids.map(id => { const c = S.classes[id]; return `<button class="lrow big" data-hchip="${esc(id)}"><span class="cls">${esc(id)}</span><span><small>${esc(whenOf(c))}</small><b>${esc(topicOf(c))}</b><small>${esc(c.unplaced.length ? statusOf(c)[1] : cur(c).l.note || 'On plan')}</small></span><b>›</b></button>`; }).join('')}</div>
       <div class="tintcard"><p class="klab">First thing ${esc(whenOf(fc).split(',')[0])}</p><p class="kstate">${esc(first)}, period ${fc.period}. Have ready: ${esc(fp ? fp.pages.toLowerCase() : fc.room.toLowerCase())}.</p><p class="small">You get this as a reminder at 07:00.</p></div></div>
       <div class="foot"><button class="btn ghost" id="eodDone">Done</button></div>`;
