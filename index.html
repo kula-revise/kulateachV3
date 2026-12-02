@@ -8,7 +8,7 @@
 <title>Kula Teach prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Baloo+2:wght@400..800&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fredoka:wght@400..700&family=Nunito:wght@400..800&display=swap" rel="stylesheet">
 <style>
   :root {
     --navy: #131C31; --navy-2: #1A2440; --navy-3: #27324D; --cream: #F2EFE8; --white: #FFFFFF;
@@ -759,7 +759,12 @@
   .tabbar button[aria-current="page"] { font-weight: 700; }
   #s-brief .hchips { margin-top: 8px; }
   .twolinks { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
-  #inspMin, #inspBreak { display: none !important; }
+  #inspMin, #inspBreak, #openDid { display: none !important; }
+  #pane-file #assessList .row:first-child { border-top: 1px solid var(--border); }
+  .meicon { position: absolute; top: calc(10px + env(safe-area-inset-top)); right: 14px; width: 44px; height: 44px; border-radius: 22px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); display: grid; place-items: center; padding: 0; z-index: 5; }
+  .meicon svg { width: 20px; height: 20px; }
+  .meicon[aria-current="page"] { background: var(--accent-btn); border-color: var(--accent-btn); color: #fff; }
+  #s-today .top, #s-brief .top, #s-done .top, #s-classes .top, #s-list .top, #s-me .top { padding-right: 68px; }
   #s-insp .spgrid { flex: none; grid-template-rows: auto auto auto; }
   #s-insp #inspBreak { min-height: 84px; padding: 12px 14px; }
   #s-insp #inspBreak .spi { width: 44px; height: 44px; border-radius: 22px; }
@@ -768,6 +773,45 @@
   #s-insp #inspWell .spk, #s-insp #inspWell b, #s-insp #inspWell .sps { grid-column: 2; }
   #s-insp #inspWell .sps { align-self: end; margin: 0; }
 
+
+  /* ---------- playful looks (prototype switcher under Me). Each look only redefines tokens, then a few shapes ---------- */
+  :root[data-look] { --pink: var(--accent); --pink-deep: var(--accent); --blue: var(--accent-btn); --green: var(--accent); --amber: var(--accent); --amber-tint: var(--accent-tint); --blue-tint: var(--accent-tint); --green-tint: var(--accent-tint); --warn-txt: var(--accent); --fit-line: var(--accent); }
+  :root[data-look] .mehero { background: var(--hero); border-color: transparent; color: #fff; }
+  :root[data-look] .mehero::after { background: rgba(255,255,255,.14); box-shadow: 0 0 0 28px rgba(255,255,255,.08); }
+  :root[data-look] .mehero small, :root[data-look] .mehero span { color: rgba(255,255,255,.9); }
+  :root[data-look] .mweeks i { background: rgba(255,255,255,.22); box-shadow: none; }
+  :root[data-look] .mweeks i.d { background: rgba(255,255,255,.62); } :root[data-look] .mweeks i.n { background: #fff; }
+  :root[data-look] .wbar i.n { background: var(--mid); }
+  :root[data-look] .upl svg { stroke: var(--accent-btn); }
+  :root[data-look] .tabbar { padding-top: 6px; gap: 6px; }
+  :root[data-look] .tabbar button[aria-current="page"] { background: var(--accent-tint); border-radius: 18px; }
+  :root[data-look] .btn, :root[data-look] .pillbtn { border-radius: 16px; }
+  :root[data-look] .card, :root[data-look] .row, :root[data-look] .li, :root[data-look] .hcard, :root[data-look] .sptile, :root[data-look] .tintcard, :root[data-look] .banner, :root[data-look] .mehero, :root[data-look] .laterrow { border-radius: 20px; }
+  :root[data-look] .calm { --ca: var(--accent-tint); --cb: var(--bg); --h1: var(--mid); --h2: var(--accent-btn); --co: #fff; --cr: rgba(255,255,255,.55); --ct: var(--ink); }
+
+  /* Garden: mint paper, leaf green, round friendly type */
+  :root[data-look="garden"] { --bg: #EFF5F1; --surface: #FFFFFF; --ink: #12332A; --soft: #48655B; --border: #CBE3D6; --line: #CBE3D6; --accent: #0B6E54; --accent-btn: #0B7A5C; --accent-tint: #CDEFDD; --mid: #7BD3A8; --hero: #0B5E48; --track: #D3E9DD; --track-line: #6F9482; --ring: #5E8272; --display: 'Nunito', 'Archivo', system-ui, sans-serif; --body: 'Nunito', 'Archivo', system-ui, sans-serif; --shadow: 0 2px 0 rgba(11,94,72,.08), 0 10px 24px rgba(11,94,72,.10); }
+  :root[data-look="garden"] h1, :root[data-look="garden"] .ttl, :root[data-look="garden"] .sheet .sh h2, :root[data-look="garden"] .ciq, :root[data-look="garden"] .clear h2, :root[data-look="garden"] .empty b, :root[data-look="garden"] .idea, :root[data-look="garden"] .kbig, :root[data-look="garden"] #clsName, :root[data-look="garden"] .classtile .cn, :root[data-look="garden"] .badge, :root[data-look="garden"] .tcls, :root[data-look="garden"] .stats b, :root[data-look="garden"] .focuscard b, :root[data-look="garden"] .kq, :root[data-look="garden"] .bh1, :root[data-look="garden"] .hcard b, :root[data-look="garden"] .mehero b, :root[data-look="garden"] .lrow > .cls, :root[data-look="garden"] .sptile b { font-family: var(--display); font-weight: 800 !important; font-stretch: 100%; letter-spacing: -0.01em; }
+
+  /* Lilac: lilac page, violet ink */
+  :root[data-look="sticker"] { --bg: #F5F0FF; --surface: #FFFFFF; --ink: #241B4B; --soft: #5B5480; --border: #DDD0F7; --line: #DDD0F7; --accent: #5B33BF; --accent-btn: #6B3FD4; --accent-tint: #E7DCFF; --mid: #B79CF2; --hero: #5B33BF; --track: #E4DAF8; --track-line: #9C8CC9; --ring: #8577B5; --display: 'Nunito', 'Archivo', system-ui, sans-serif; --body: 'Nunito', 'Archivo', system-ui, sans-serif; --shadow: 0 2px 4px rgba(91,51,191,.08), 0 10px 26px rgba(91,51,191,.12); }
+  :root[data-look="sticker"] h1, :root[data-look="sticker"] .ttl, :root[data-look="sticker"] .sheet .sh h2, :root[data-look="sticker"] .ciq, :root[data-look="sticker"] .clear h2, :root[data-look="sticker"] .empty b, :root[data-look="sticker"] .idea, :root[data-look="sticker"] .kbig, :root[data-look="sticker"] #clsName, :root[data-look="sticker"] .classtile .cn, :root[data-look="sticker"] .badge, :root[data-look="sticker"] .tcls, :root[data-look="sticker"] .stats b, :root[data-look="sticker"] .focuscard b, :root[data-look="sticker"] .kq, :root[data-look="sticker"] .bh1, :root[data-look="sticker"] .hcard b, :root[data-look="sticker"] .mehero b, :root[data-look="sticker"] .lrow > .cls, :root[data-look="sticker"] .sptile b { font-family: var(--display); font-weight: 800 !important; font-stretch: 100%; letter-spacing: -0.01em; }
+
+  /* Highlighter: white paper, navy ink outlines, yellow marker */
+  :root[data-look="highlighter"] { --bg: #FBFAF4; --surface: #FFFFFF; --ink: #14213D; --soft: #4A5672; --border: #D9D6C8; --line: #D9D6C8; --accent: #23408F; --accent-btn: #14213D; --accent-tint: #FFF1A8; --mid: #FFD23F; --hero: #FFF1A8; --track: #ECE9DB; --track-line: #8C8876; --ring: #14213D; --display: 'Bricolage Grotesque', 'Archivo', system-ui, sans-serif; --body: 'Archivo', system-ui, sans-serif; --shadow: 0 1px 2px rgba(20,33,61,.06), 0 6px 18px rgba(20,33,61,.06); }
+  :root[data-look="highlighter"] h1, :root[data-look="highlighter"] .ttl, :root[data-look="highlighter"] .sheet .sh h2, :root[data-look="highlighter"] .ciq, :root[data-look="highlighter"] .clear h2, :root[data-look="highlighter"] .empty b, :root[data-look="highlighter"] .idea, :root[data-look="highlighter"] .kbig, :root[data-look="highlighter"] #clsName, :root[data-look="highlighter"] .classtile .cn, :root[data-look="highlighter"] .badge, :root[data-look="highlighter"] .tcls, :root[data-look="highlighter"] .stats b, :root[data-look="highlighter"] .focuscard b, :root[data-look="highlighter"] .kq, :root[data-look="highlighter"] .bh1, :root[data-look="highlighter"] .hcard b, :root[data-look="highlighter"] .mehero b, :root[data-look="highlighter"] .lrow > .cls, :root[data-look="highlighter"] .sptile b { font-family: var(--display); font-weight: 700 !important; font-stretch: 90%; letter-spacing: -0.02em; }
+  :root[data-look="highlighter"] .card, :root[data-look="highlighter"] .row, :root[data-look="highlighter"] .li, :root[data-look="highlighter"] .hcard, :root[data-look="highlighter"] .sptile, :root[data-look="highlighter"] .tintcard, :root[data-look="highlighter"] .banner, :root[data-look="highlighter"] .mehero, :root[data-look="highlighter"] .laterrow, :root[data-look="highlighter"] .hchips button, :root[data-look="highlighter"] .focuschips button, :root[data-look="highlighter"] .btn, :root[data-look="highlighter"] .meicon, :root[data-look="highlighter"] .back, :root[data-look="highlighter"] .seg, :root[data-look="highlighter"] .sheet .close, :root[data-look="highlighter"] .stats div { border: 1.5px solid var(--ink); border-radius: 14px; }
+  :root[data-look="highlighter"] .btn, :root[data-look="highlighter"] .tintcard, :root[data-look="highlighter"] .banner, :root[data-look="highlighter"] .mehero { box-shadow: var(--shadow); }
+  :root[data-look="highlighter"] #pane-file.on { border: 1.5px solid var(--ink); border-radius: 14px; }
+  :root[data-look="highlighter"] #pane-file .row, :root[data-look="highlighter"] .li.was { border: 0; border-radius: 0; box-shadow: none; }
+  :root[data-look="highlighter"] #pane-file .row + .row, :root[data-look="highlighter"] #pane-file #assessList .row { border-top: 1px solid var(--border); }
+  :root[data-look="highlighter"] .hchips button[aria-pressed="true"], :root[data-look="highlighter"] .focuschips button[aria-pressed="true"], :root[data-look="highlighter"] .meicon[aria-current="page"] { background: var(--mid); color: var(--ink); border-color: var(--ink); }
+  :root[data-look="highlighter"] .hchips button[aria-pressed="true"] span { color: var(--ink); }
+  :root[data-look="highlighter"] .tabbar button[aria-current="page"] { background: var(--mid); color: var(--ink) !important; border-radius: 12px; }
+  :root[data-look="highlighter"] .mehero, :root[data-look="highlighter"] .mehero small, :root[data-look="highlighter"] .mehero span { color: var(--ink); }
+  :root[data-look="highlighter"] .mehero::after { background: rgba(20,33,61,.10); box-shadow: 0 0 0 28px rgba(20,33,61,.06); }
+  :root[data-look="highlighter"] .mweeks i { background: rgba(20,33,61,.16); } :root[data-look="highlighter"] .mweeks i.d { background: rgba(20,33,61,.55); } :root[data-look="highlighter"] .mweeks i.n { background: var(--ink); }
+  :root[data-look="highlighter"] .seg button[aria-selected="true"] { background: var(--mid); box-shadow: none; }
   @media (prefers-reduced-motion: reduce) { .li { transition: none; } .clear .ring, .donenote { animation: none; } }
   @media (max-height: 760px) { h1 { font-size: 26px; } }
   @media print {
@@ -881,7 +925,6 @@
     </div>
     <div class="seg" role="tablist" aria-label="Class sections">
       <button role="tab" aria-selected="true" data-pane="term" id="tabTerm">Term plan</button>
-      <button role="tab" aria-selected="false" data-pane="assess" id="tabAssess">Assessments</button>
       <button role="tab" aria-selected="false" data-pane="file" id="tabFile">Class file</button>
     </div>
     <div class="scroll">
@@ -896,16 +939,13 @@
         <p class="small muted" style="margin:8px 2px 0" id="termSource"></p>
       </div>
 
-      <div class="pane" id="pane-assess" role="tabpanel" aria-labelledby="tabAssess">
-        <div id="assessList"></div>
-      </div>
-
       <div class="pane" id="pane-file" role="tabpanel" aria-labelledby="tabFile">
         <button class="row" id="openAbout"><div class="main"><b>About this class</b><span id="aboutLine"></span></div><span class="go">›</span></button>
         <button class="row" id="openNotes"><div class="main"><b>Notes about the class</b><span id="noteCount"></span></div><span class="go">›</span></button>
         <button class="row" id="openWorked"><div class="main"><b>What worked here</b><span id="workedLine"></span></div><span class="go">›</span></button>
         <button class="row" id="openDid"><div class="main"><b>How the class did</b><span id="didLine"></span></div><span class="go">›</span></button>
         <button class="row" id="openPlans"><div class="main"><b>Lesson plans</b><span id="planCount"></span></div><span class="go">›</span></button>
+        <div id="assessList"></div>
       </div>
     </div>
   </section>
@@ -935,7 +975,7 @@
   <section class="screen" id="s-me" aria-label="Me">
     <div class="top">
       <p class="kicker"><span class="pink">Kula</span> Teach <span class="proto">· prototype, sample data</span></p>
-      <h1>Me and <span class="pink">setup.</span></h1>
+      <h1><span class="pink">Me.</span></h1>
     </div>
     <div class="scroll">
       <div class="mehero" id="meHero" style="margin-bottom:14px"></div>
@@ -952,7 +992,7 @@
   <!-- MY LIST -->
   <section class="screen" id="s-list" aria-label="My list">
     <div class="top">
-      <p class="kicker">Thursday 26 February</p>
+      <div class="toprow"><button class="back" data-tab="today"><span class="chev">‹</span> Today</button></div>
       <h1>My <span class="pink">list.</span></h1>
       <p class="sub" id="listSub"></p>
     </div>
@@ -1010,12 +1050,11 @@
 </div>
   </section>
 
+  <button class="meicon" id="meIcon" data-tab="me" aria-label="Me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
   <nav class="tabbar" aria-label="Main">
     <button data-tab="today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/></svg>Today</button>
     <button data-tab="classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Classes</button>
-    <button data-tab="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>My list</button>
     <button data-tab="insp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Spark</button>
-    <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Me</button>
   </nav>
 
   <div class="scrim" id="scrim"></div>
@@ -1256,11 +1295,11 @@
     const les = ids.reduce((a, id) => { const w = lastW(S.classes[id]); return a + (w ? w.lessons.filter(l => l.st === 'taught').length : 0); }, 0);
     const learners = ids.reduce((a, id) => a + S.classes[id].size, 0);
     let mo = null; ids.forEach(id => (S.notes[id] || []).forEach(n => { if (!mo && /goes well|went well|strong|worked|keep/i.test(n)) mo = [id, n]; }));
-    openSheet('My week', `<p class="klab">Week ${wk} · ready every Friday</p><div class="stats" style="margin:8px 0 14px"><div><b>${les}</b><span>lessons taught</span></div><div><b>${learners}</b><span>learners reached</span></div><div><b>${S.worked.length}</b><span>ideas in my playbook</span></div></div>${mo ? `<div class="card"><p class="label">A moment worth keeping · ${esc(mo[0])}</p><p style="margin:0;font-size:17px;line-height:1.4">&ldquo;${esc(mo[1])}&rdquo;</p></div>` : ''}<div class="tintcard"><p class="klab">Kept up to date</p><p class="kstate">${S.checkinWeeks} week${S.checkinWeeks === 1 ? '' : 's'} so far</p><p class="small">Missing a day does not reset it.</p></div><button class="btn primary" id="weekKeep" style="margin-top:16px">Keep this card</button><p class="small muted" style="margin:10px 0 0;text-align:center">The numbers are your own. Only you see this.</p>`);
+    openSheet('My week', `<p class="klab">Week ${wk} · ready every Friday</p><div class="stats" style="margin:8px 0 14px"><div><b>${les}</b><span>lessons taught</span></div><div><b>${learners}</b><span>learners reached</span></div><div><b>${S.worked.length}</b><span>ideas in my playbook</span></div></div>${mo ? `<div class="card"><p class="label">A moment worth keeping · ${esc(mo[0])}</p><p style="margin:0;font-size:17px;line-height:1.4">&ldquo;${esc(mo[1])}&rdquo;</p></div>` : ''}<div class="tintcard"><p class="klab">Kept up to date</p><p class="kstate">${S.checkinWeeks} week${S.checkinWeeks === 1 ? '' : 's'} so far</p><p class="small">Missing a day does not reset it.</p></div><p class="klab soft" style="margin:18px 4px 8px">What worked for me</p><div class="card lcard">${S.worked.map(w => `<div class="lrow"><span><b style="font-weight:600">${esc(w.t)}</b><small>${esc(w.c)} · used ${esc(w.n)}</small></span></div>`).join('') || '<div class="lrow"><span><small>Ideas you try and keep appear here.</small></span></div>'}</div><p class="klab soft" style="margin:18px 4px 8px">Milestones · yours to keep</p><div class="miles wrap">${milesNow().map(m => `<span>${esc(m)}</span>`).join('') || '<p class="small muted" style="margin:0 4px">They appear here as you go.</p>'}</div><button class="btn primary" id="weekKeep" style="margin-top:18px">Keep this card</button><p class="small muted" style="margin:10px 0 0;text-align:center">The numbers are your own. Only you see this.</p>`);
   }
   let toastTimer;
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('on'), Math.max(4000, msg.length * 80)); }
-  function applyTheme() { if (S.theme) document.documentElement.setAttribute('data-theme', S.theme); else document.documentElement.removeAttribute('data-theme'); const dark = S.theme === 'dark' || (!S.theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); $('#themeBtn').textContent = dark ? 'Light mode' : 'Dark mode'; }
+  function applyTheme() { if (S.theme) document.documentElement.setAttribute('data-theme', S.theme); else document.documentElement.removeAttribute('data-theme'); if (S.look && S.look !== 'calm') document.documentElement.setAttribute('data-look', S.look); else document.documentElement.removeAttribute('data-look'); const dark = S.theme === 'dark' || (!S.theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); $('#themeBtn').textContent = dark ? 'Light mode' : 'Dark mode'; }
 
   const SRC = { plan: 'From your term plan', msg: 'From a message you pasted', me: 'Added by you', insp: 'From Inspiration' };
   const totalOf = c => c.weeks.reduce((a, wk) => a + wk.lessons.length, 0);
@@ -1276,9 +1315,10 @@
     if (id === 'today' && Object.keys(S.classes).length) { planReturn = 'today'; planClass = homeIds()[0]; planState = 'card'; id = 'brief'; }
     if (id === 'eod') id = 'done';
     $$('.screen').forEach(s => s.classList.toggle('on', s.id === 's-' + id));
-    const tabFor = { today: 'today', classes: 'classes', class: 'classes', add: 'classes', report: 'classes', plan: planReturn === 'today' ? 'today' : 'classes', list: 'list', insp: 'insp', me: 'me', eod: 'today', brief: 'today', done: 'today' }[id];
+    const tabFor = { today: 'today', classes: 'classes', class: 'classes', add: 'classes', report: 'classes', plan: planReturn === 'today' ? 'today' : 'classes', list: 'today', insp: 'insp', me: 'me', eod: 'today', brief: 'today', done: 'today' }[id];
     $$('.tabbar button').forEach(b => { if (b.dataset.tab === tabFor) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
     $('.tabbar').classList.toggle('hidden', id === 'plan' || id === 'add' || id === 'report' || id === 'eod');
+    { const mi = $('#meIcon'); mi.classList.toggle('hidden', $('.tabbar').classList.contains('hidden')); if (id === 'me') mi.setAttribute('aria-current', 'page'); else mi.removeAttribute('aria-current'); }
     const sc = $('#s-' + id + ' .scroll'); if (sc) sc.scrollTop = 0;
     if (id === 'today') renderToday();
     if (id === 'classes') renderClasses();
@@ -1341,6 +1381,7 @@
 
   /* ---------- class ---------- */
   function renderClass() {
+    if (S.pane === 'assess') S.pane = 'file';
     const id = S.classId, c = S.classes[id];
     $('#clsName').textContent = id;
     $('#clsMeta').innerHTML = `Grade 9 Social Sciences, History<br>${c.size} learners · ${esc(c.room.toLowerCase())}`;
@@ -1400,9 +1441,7 @@
   }
 
   function renderAssess() {
-    $('#assessList').innerHTML = `
-      <div class="termcard" style="margin-bottom:0"><small>Term 1 test · 50 marks</small>Week 11, 23 to 27 March. It stays fixed in your term plan, and a reminder to start it is on your list.</div>
-      <button class="row" id="sigOpen" style="margin-top:8px"><div class="main"><b>Baseline assessment · week 6</b><span>${esc(sigLine(S.classId))}</span></div><span class="go">›</span></button>`;
+    $('#assessList').innerHTML = `<button class="row" id="sigOpen"><div class="main"><b>Baseline assessment · week 6</b><span>${esc(sigLine(S.classId))}</span></div><span class="go">›</span></button><div class="row"><div class="main"><b>Term 1 test · 50 marks</b><span>Week 11, 23 to 27 March. Fixed in your term plan</span></div></div>`;
   }
 
   function renderFile() {
@@ -1744,11 +1783,11 @@
   function openSheet(title, html, onMount) {
     lastFocus = document.activeElement; $('#toast').classList.remove('on');
     $('#sheetTitle').textContent = title; $('#sheetBody').classList.remove('kfix'); $('#sheetBody').innerHTML = html;
-    $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); $$('.screen, .tabbar').forEach(x => { x.inert = true; });
+    $('#scrim').classList.add('on'); $('#sheet').classList.add('on'); $$('.screen, .tabbar, .meicon').forEach(x => { x.inert = true; });
     if (onMount) onMount($('#sheetBody'));
     setTimeout(() => $('#sheetClose').focus(), 30);
   }
-  function closeSheet() { $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); $$('.screen, .tabbar').forEach(x => { x.inert = false; }); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function closeSheet() { $('#scrim').classList.remove('on'); $('#sheet').classList.remove('on'); $$('.screen, .tabbar, .meicon').forEach(x => { x.inert = false; }); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
 
   const SAFE = new Set('I The A An And But So Today Tuesday Monday Wednesday Thursday Friday Saturday Sunday Germany German Germans Nazi Nazis Hitler Weimar Versailles Treaty Depression Reichstag Enabling Act Dachau Jewish Jews Source Sources Q1 Q2 Q3 Q4 Grade Term Week Hindenburg Goebbels SA SS Europe World War Poland Britain France Holocaust Lebensraum English Afrikaans isiXhosa Struggled Good Great Pair Pairs Quiet Noisy Row Rows Back Front Class They We He She It Lots Some Most Few All Did Not Next Last'.split(' '));
   function findName(text) {
@@ -2012,13 +2051,15 @@
     const chips = homeIds().map(id => `<button aria-pressed="${id === planClass}" data-hchip="${esc(id)}">${esc(id)}<span>P${S.classes[id].period}</span></button>`).join('');
     const planBox = has || !bt ? `<div class="card lcard">${rows}</div>`
       : `<div class="card"><p class="kstate">Not planned yet</p><p class="small muted" style="margin:0">Photograph your textbook pages, upload your slides or type a few lines. I build the plan around them in about two minutes.</p><button class="btn primary" id="planNowBtn" style="margin-top:12px">Create lesson plan</button><p style="margin:4px 0 0;text-align:center"><button class="linkbtn" id="openPlanBtn" style="padding:0">Or use the ready-made CAPS plan</button></p></div>`;
+    const openT = sortToday(S.todos.filter(t => !t.done && t.when === 'today'));
+    const listBox = S.todos.length ? `<p class="klab soft" style="margin:18px 4px 8px">My list</p><div class="card lcard"><button class="lrow big" data-tab="list"><span>${openT.length ? `<small>Start here</small><b>${esc(openT[0].t)}</b><small>${openT.length > 1 ? (openT.length - 1) + ' more for today' : 'The only thing for today'}</small>` : '<b>Nothing left for today</b><small>See this week and later</small>'}</span><b>›</b></button></div>` : '';
     const foot = (bt && has ? '<button class="btn primary" id="openPlanBtn">Open the lesson plan</button>' : '') + (isToday
-      ? `<div class="twolinks"><button class="linkbtn" data-how="${esc(planClass)}" style="padding:0">Lesson over? Record it</button>${tids.length > 1 ? '<button class="linkbtn" id="wrapAll" style="padding:0">Wrap up my day</button>' : ''}</div>`
+      ? `<div class="twolinks"><button class="linkbtn" data-how="${esc(planClass)}" style="padding:0">Lesson over? Record it</button></div>`
       : `<p class="thread">${S.skipped && S.undo ? 'Today was marked complete for you. <button class="linkbtn" id="ciUndo" style="padding:0">Change</button>' : 'You are done for today. This is what comes next.'}</p>`);
     $('#s-brief').innerHTML = `<div class="top" style="padding-bottom:4px"><p class="kicker">${dayline}</p><div class="hchips" role="group" aria-label="Your lessons">${chips}</div></div>
       <div class="scroll">${mileCard()}<div style="padding:12px 4px 16px"><p class="klab">${esc(lab)}</p><h1 class="bh1">${esc(topicOf(c))}</h1><p class="bsub">${got}</p></div>
       ${c.unplaced.length ? `<div class="banner" style="margin-bottom:12px"><div style="flex:1"><b>${esc(statusOf(c)[1])}</b><p>There is room, and the test stays fixed.</p></div><button class="btn sm" data-catch="${esc(planClass)}">See how</button></div>` : ''}
-      <p class="klab soft" style="margin:6px 4px 8px">${isToday ? 'Today’s plan' : 'The plan'} · ${c.mins} minutes</p>${planBox}</div>
+      <p class="klab soft" style="margin:6px 4px 8px">${isToday ? 'Today’s plan' : 'The plan'} · ${c.mins} minutes</p>${planBox}${listBox}</div>
       <div class="foot">${foot}</div>`;
   }
   function planNew(c, p, bt) {
@@ -2062,7 +2103,7 @@
   }
   function clsHead() {
     const id = S.classId, c = S.classes[id], k = cur(c), days = DAYS[c.per];
-    const T = { term: ['Term 1 plan', taughtCount(c) + ' of ' + totalOf(c) + ' lessons taught'], assess: ['Assessments', 'How the class did. No names, no marks.'], file: ['Class file', 'What I know about ' + id + '. It shapes every plan.'] }[S.pane] || ['', ''];
+    const T = { term: ['Term 1 plan', taughtCount(c) + ' of ' + totalOf(c) + ' lessons taught'], file: ['Class file', 'What I know about ' + id + '. It shapes every plan.'] }[S.pane] || ['', ''];
     $('#clsHead').innerHTML = `<p class="klab">${esc(id)} · ${c.size} learners · ${esc(c.room.toLowerCase())}</p><h1 class="bh1">${T[0]}</h1><p class="bsub">${esc(T[1])}</p>` +
       (S.pane === 'term' ? `<div class="wbar" role="img" aria-label="Week ${k.n}. The term runs from week 6 to week 11, with the test in week 11">${c.weeks.map((wk, w) => `<i class="${w < k.w ? 'd' : w === k.w ? 'n' : wk.n === 11 ? 't' : ''}"></i>`).join('')}</div>` : '');
     $('#paceBanner').innerHTML = c.unplaced.length ? `<div class="tintcard" style="margin-top:0"><p class="klab">${esc(statusOf(c)[1])}</p><p class="kstate">${esc(c.unplaced.join(', '))} ${c.unplaced.length === 1 ? 'is' : 'are'} still to teach. There is room.</p><button class="btn line sm" data-catch="${esc(id)}" style="margin-top:6px">See how</button></div>`
@@ -2078,12 +2119,11 @@
   function renderSetup() {
     const tt = S.timetable, t = (id, h, s) => `<button class="hcard" id="${id}"><b>${h}</b><span>${esc(s)}</span></button>`;
     $('#setupHub').innerHTML = '<div class="homegrid" style="margin-top:0">' +
-      t('weekBtn', 'My week', 'Three numbers and one good moment') +
-      t('workedBtn', 'What worked', S.worked.length + (S.worked.length === 1 ? ' idea' : ' ideas') + ' to use again') +
-      t('milesBtn', 'Milestones', milesNow().length + ' so far, yours to keep') +
+      t('weekBtn', 'My week', 'Numbers, what worked and milestones') +
       t('focusChange', 'My focus', focusName()) +
       t('ttBtn', 'Timetable', tt ? CYC[tt.cycle] : 'Add it') +
-      t('settingsBtn', 'Settings', 'Reminder, privacy, new term') + '</div>';
+      t('settingsBtn', 'Settings', 'Reminder, privacy, new term') + '</div>' +
+      '<p class="klab soft" style="margin:18px 4px 8px">Try a look · prototype only</p><div class="focuschips">' + [['calm', 'Calm'], ['garden', 'Garden'], ['sticker', 'Lilac'], ['highlighter', 'Highlighter']].map(l => `<button aria-pressed="${(S.look || 'calm') === l[0]}" data-look="${l[0]}">${l[1]}</button>`).join('') + '</div>';
   }
 
   /* how the class did: upload the question paper once, then answer per class */
@@ -2401,7 +2441,7 @@
     });
   }
   const WRAP = { last: ['After my last lesson', 'after your last lesson'], t15: ['15:00', 'at 15:00'], t17: ['17:00', 'at 17:00'], t20: ['20:00', 'at 20:00'], none: ['I will open it myself', ''] };
-  function openWrap() { openSheet('Wrap up my day', `<p class="small muted" style="margin:0 0 10px">When should I ask how the day went? It takes one tap on most days.</p><div class="focuschips">${Object.keys(WRAP).map(k => `<button aria-pressed="${S.wrapAt === k}" data-wrap="${k}">${WRAP[k][0]}</button>`).join('')}</div><p class="small muted" style="margin:12px 0 0">The button on Home is always there, whatever you choose.</p>`); }
+  function openWrap() { openSheet('Wrap up my day', `<p class="small muted" style="margin:0 0 10px">When should I ask how your lessons went? It takes one tap a lesson.</p><div class="focuschips">${Object.keys(WRAP).map(k => `<button aria-pressed="${S.wrapAt === k}" data-wrap="${k}">${WRAP[k][0]}</button>`).join('')}</div><p class="small muted" style="margin:12px 0 0">You can always record a lesson from Today, whatever you choose.</p>`); }
   function openFocus() { openSheet('My focus this term', `<p class="small muted" style="margin:0 0 10px">Shapes the strategy on every five-minute plan.</p><div class="focuschips">${Object.keys(FOCUS).map(k => `<button aria-pressed="${S.focus === k}" data-focus="${k}">${FOCUS[k]}</button>`).join('')}</div>
     <label class="label" for="focusOwn" style="display:block;margin-top:18px">Or type your own</label><input type="text" id="focusOwn" maxlength="60" placeholder="For example: clearer instructions" value="${S.focus === 'own' ? esc(S.focusText || '') : ''}">
     <button class="btn primary" id="focusSave" style="margin-top:10px">Save my focus</button>`); }
@@ -2475,6 +2515,7 @@
   document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.soon) { toast('Not built in this prototype yet.'); return; }
+    if (b.dataset.look) { S.look = b.dataset.look; S.theme = 'light'; save(); applyTheme(); renderMe(); return; }
     if (b.dataset.tab) { S.tab = b.dataset.tab; show(b.dataset.tab); return; }
     if (b.dataset.hchip) { closeSheet(); planClass = b.dataset.hchip; show('brief'); return; }
     if (b.dataset.how) { openHow(b.dataset.how); return; }
@@ -2528,7 +2569,7 @@
       case 'addTodoBtn': case 'addTodoBtn2': openTodoAdd(); break;
       case 'moreToggle': moreOpen = !moreOpen; renderList(); break;
       case 'doneToggle': doneOpen = !doneOpen; renderList(); break;
-      case 'firstRunBtn': closeSheet(); S = freshEmpty(); save(); applyTheme(); show('today'); toast('This is what a new teacher sees first.'); break;
+      case 'firstRunBtn': closeSheet(); { const lk = S.look; S = freshEmpty(); S.look = lk; } save(); applyTheme(); show('today'); toast('This is what a new teacher sees first.'); break;
       case 'openPlans': { const c = S.classes[S.classId], done = []; c.weeks.forEach(wk => wk.lessons.forEach(l => { if (l.st === 'taught') done.push(l.t); })); fileSheet = null; openSheet('Lesson plans · ' + S.classId, done.length ? done.map(t => `<div class="fi"><span class="st ok">✓</span><div class="fx">${esc(t)}<span>Saved</span></div></div>`).join('') : '<p class="small muted">Plans appear here as lessons are completed.</p>'); break; }
       case 'eodNote': { const cls = b.dataset.cls; openSheet('A note about ' + cls, `<textarea id="ciNoteText" placeholder="About the class, not individual learners"></textarea><div class="namewarn hidden" id="ciWarn"></div><button class="btn primary" id="eodNoteSave" data-cls="${esc(cls)}" style="margin-top:10px">Save note</button>`, bd => wireNameCheck($('#ciNoteText', bd), $('#ciWarn', bd))); break; }
       case 'eodNoteSave': { const v = $('#ciNoteText').value.trim(); if (findName(v)) { toast('That looks like a name. Remove it first.'); break; } if (v) { (S.notes[b.dataset.cls] = S.notes[b.dataset.cls] || []).unshift(v); save(); } closeSheet(); if (v) toast('Saved to the notes about the class.'); break; }
@@ -2587,8 +2628,8 @@
       case 'openAbout': openAbout(); break;
       case 'openWorked': openWorked(); break;
       case 'openDid': openDid(); break;
-      case 'themeBtn': { const dark = $('#themeBtn').textContent === 'Dark mode'; S.theme = dark ? 'dark' : 'light'; save(); applyTheme(); break; }
-      case 'resetBtn': S = fresh(); save(); applyTheme(); show('today'); toast('Demo reset.'); break;
+      case 'themeBtn': { const dark = $('#themeBtn').textContent === 'Dark mode'; S.theme = dark ? 'dark' : 'light'; if (dark) S.look = null; save(); applyTheme(); renderMe(); break; }
+      case 'resetBtn': { const lk = S.look; S = fresh(); S.look = lk; } save(); applyTheme(); show('today'); toast('Demo reset.'); break;
     }
   });
   function startReading() { planState = 'reading'; renderPlan(); setTimeout(() => { const c = S.classes[planClass]; const mk = matKey(c); Object.keys(S.classes).forEach(x => { if (matKey(S.classes[x]) === mk) S.classes[x].material[mk] = true; }); planState = 'card'; save(); renderPlan(); toast(cheer('plan')); }, 1600); }
